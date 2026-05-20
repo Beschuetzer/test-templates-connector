@@ -1,4 +1,4 @@
----
+﻿---
 applyTo: ['*']
 description: "Comprehensive best practices for AI prompt engineering, safety frameworks, bias mitigation, and responsible AI usage for Copilot and LLMs."
 ---
@@ -11,7 +11,7 @@ As GitHub Copilot, you must understand and apply the principles of effective pro
 
 ## Introduction
 
-Prompt engineering is the art and science of designing effective prompts for large language models (LLMs) and AI assistants like GitHub Copilot. Well-crafted prompts yield more accurate, safe, and useful outputs. This guide covers foundational principles, safety, bias mitigation, security, responsible AI usage, and practical templates/checklists for prompt engineering.
+Prompt engineering is the art and science of designing effective prompts for large language models (LLMs) and AI assistants like GitHub Copilot. Well-crafted prompts yield more accurate, safe, and useful outputs. This guide covers foundational principles, safety, bias mitigation, security, responsible AI usage, and practical testing/checklists for prompt engineering.
 
 ### What is Prompt Engineering?
 
@@ -46,7 +46,7 @@ Prompt engineering involves designing inputs (prompts) that guide AI systems to 
 5. [Security](#security)
 6. [Testing & Validation](#testing--validation)
 7. [Documentation & Support](#documentation--support)
-8. [Templates & Checklists](#templates--checklists)
+8. [Testing & Checklists](#testing--checklists)
 9. [References](#references)
 
 ## Prompt Engineering Fundamentals
@@ -655,7 +655,7 @@ Impact: [Potential harm or risk]
 - Share knowledge and best practices
 - Help other users with their questions
 
-## Templates & Checklists
+## Testing & Checklists
 
 ### Prompt Design Checklist
 

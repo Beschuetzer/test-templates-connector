@@ -1,0 +1,7 @@
+﻿namespace Trafera.Testing.Shared.Events.V1;
+
+public record SerialUpdated
+{
+    public required string SerNum { get; init; }
+    public required DateTime Timestamp { get; init; }
+}

@@ -1,4 +1,4 @@
----
+﻿---
 description: 'Guidelines for building C# applications'
 applyTo: '**/*.cs'
 ---
@@ -33,7 +33,7 @@ applyTo: '**/*.cs'
 
 ## Project Setup and Structure
 
-- Guide users through creating a new .NET project with the appropriate templates.
+- Guide users through creating a new .NET project with the appropriate testing.
 - Explain the purpose of each generated file and folder to build understanding of the project structure.
 - Demonstrate how to organize code using feature folders or domain-driven design principles.
 - Show proper separation of concerns with models, services, and data access layers.

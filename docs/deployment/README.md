@@ -1,4 +1,4 @@
-# Deploying Connectors to Azure Container Apps with Aspire and `azd`
+﻿# Deploying Connectors to Azure Container Apps with Aspire and `azd`
 
 This guide covers the repository setup required to deploy the connector through Azure Developer CLI (`azd`) and Azure Container Apps.
 
@@ -26,7 +26,7 @@ Run `azd auth login` to sign in to Azure.
 
 Run `azd pipeline config -e <environment-name>` using the environment name created in step 1.
 
-When prompted, complete the configuration for the AppHost parameters in [AppHost.cs](../../src/Trafera.Templates.Connector.AppHost/AppHost.cs):
+When prompted, complete the configuration for the AppHost parameters in [AppHost.cs](../../src/Trafera.Testing.Connector.AppHost/AppHost.cs):
 
 - Select `(US) Central US (centralus)` or your target Azure region
 - Provide values for all secret parameters
@@ -73,7 +73,7 @@ When you add new parameters after the initial pipeline configuration, update the
 
 In practice, that usually means:
 
-- Add the parameter to [AppHost.cs](../../src/Trafera.Templates.Connector.AppHost/AppHost.cs)
+- Add the parameter to [AppHost.cs](../../src/Trafera.Testing.Connector.AppHost/AppHost.cs)
 - Update the generated workflow file with any new secret or environment values
 - Run `azd infra gen` again
 - Review and commit the updated generated files
@@ -84,14 +84,14 @@ In practice, that usually means:
 
 For background, see the Azure documentation for [resource-group-scoped deployments](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/resource-group-scoped-deployments).
 
-After changing [AppHost.cs](../../src/Trafera.Templates.Connector.AppHost/AppHost.cs) and rerunning `azd infra gen`, review the generated files and revert the following `targetScope`-related changes if they appear:
+After changing [AppHost.cs](../../src/Trafera.Testing.Connector.AppHost/AppHost.cs) and rerunning `azd infra gen`, review the generated files and revert the following `targetScope`-related changes if they appear:
 
 1. In `main.bicep`, keep `targetScope = 'resourceGroup'`.
 2. In `main.bicep`, remove the generated resource named `rg`.
 3. In `main.bicep`, remove any `scope: rg` entries from resources that include them.
 
-Any other auto-generated changes should be fine to commit as they should be related to changes made to [AppHost.cs](../../src/Trafera.Templates.Connector.AppHost/AppHost.cs).
+Any other auto-generated changes should be fine to commit as they should be related to changes made to [AppHost.cs](../../src/Trafera.Testing.Connector.AppHost/AppHost.cs).
 
 ## Troubleshooting
 
-- If you get `ERROR: environment already initialized to templates-connector`, delete the `.azure` directory and try again.
+- If you get `ERROR: environment already initialized to testing-connector`, delete the `.azure` directory and try again.

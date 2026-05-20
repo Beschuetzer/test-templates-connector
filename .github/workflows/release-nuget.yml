@@ -13,9 +13,9 @@ on:
         description: "Package name to release"
         required: true
         type: choice
-        default: "Trafera.Templates.Shared"
+        default: "Trafera.Testing.Shared"
         options:
-          - Trafera.Templates.Shared
+          - Trafera.Testing.Shared
       version:
         description: "Version to package"
         required: true

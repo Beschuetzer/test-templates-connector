@@ -1,4 +1,4 @@
-# Scripts
+﻿# Scripts
 
 ## init.ps1
 
@@ -62,7 +62,7 @@ Sets the `TOKEN_GITHUB_PACKAGES` repository secret used by all three workflows (
 
 ### Step 5 — Rename repository files
 
-Replaces `Templates` in file names, directory names, and file content under `/src`, `/tests`, and `.github/workflows` with the PascalCase connector name you provide. The script updates content before renaming paths, retries directory renames in passes, and skips `bin` and `obj` output folders.
+Replaces `Testing` in file names, directory names, and file content under `/src`, `/tests`, and `.github/workflows` with the PascalCase connector name you provide. The script updates content before renaming paths, retries directory renames in passes, and skips `bin` and `obj` output folders.
 
 ---
 
