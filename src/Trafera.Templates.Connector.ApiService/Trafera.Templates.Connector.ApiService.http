@@ -1,0 +1,45 @@
+@ApiService_HostAddress = http://localhost:5480
+
+### Health Check
+GET {{ApiService_HostAddress}}/health
+Accept: application/json
+
+### GraphQL - List Customers (paginated)
+POST {{ApiService_HostAddress}}/graphql
+Content-Type: application/json
+
+{
+  "query": "{ customers(first: 10) { nodes { custNum name phone email status } pageInfo { hasNextPage endCursor } } }"
+}
+
+### GraphQL - Get Customer by ID
+POST {{ApiService_HostAddress}}/graphql
+Content-Type: application/json
+
+{
+  "query": "{ customerById(custNum: \"C000001\", custSeq: null) { custNum name phone email addresses { addressLine1 city state zipCode } } }"
+}
+
+### GraphQL - List Orders (paginated)
+POST {{ApiService_HostAddress}}/graphql
+Content-Type: application/json
+
+{
+  "query": "{ orders(first: 10) { nodes { coNum custNum orderDate status amount lines { coLine item description qtyOrdered price } } pageInfo { hasNextPage endCursor } } }"
+}
+
+### GraphQL - Get Order by ID
+POST {{ApiService_HostAddress}}/graphql
+Content-Type: application/json
+
+{
+  "query": "{ orderById(coNum: \"CO-000001\") { coNum custNum orderDate dueDate status amount custPo billToAddress { addressLine1 city state zipCode } shipToAddress { addressLine1 city state zipCode } lines { coLine item description qtyOrdered qtyShipped price status } } }"
+}
+
+### GraphQL - Schema Introspection
+POST {{ApiService_HostAddress}}/graphql
+Content-Type: application/json
+
+{
+  "query": "{ __schema { queryType { fields { name } } } }"
+}

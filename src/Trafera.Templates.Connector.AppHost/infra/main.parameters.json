@@ -1,0 +1,28 @@
+{
+    "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+      "principalId": {
+        "value": "${AZURE_PRINCIPAL_ID}"
+      },
+      "mongo_connection_string": {
+        "value": "${AZURE_MONGO_CONNECTION_STRING}"
+      },
+      "mongo_password": {
+        "value": "${AZURE_MONGO_PASSWORD}"
+      },
+      "mongo_user": {
+        "value": "${AZURE_MONGO_USER}"
+      },
+      "service_bus_connection_string": {
+        "value": "${AZURE_SERVICE_BUS_CONNECTION_STRING}"
+      },
+      "environmentName": {
+        "value": "${AZURE_ENV_NAME}"
+      },
+      "location": {
+        "value": "${AZURE_LOCATION}"
+      }
+    }
+  }
+  

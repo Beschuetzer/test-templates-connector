@@ -1,0 +1,14 @@
+@use 'vuetify/settings' with (
+  $input-density: (
+    'default': 0,
+    'comfortable': -3,
+    'compact': -8,
+  ),
+  $body-font-family: (
+    'Poppins',
+    sans-serif,
+  ),
+  $field-input-padding-top: (
+    '4px',
+  )
+);

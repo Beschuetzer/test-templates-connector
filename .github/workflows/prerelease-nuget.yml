@@ -1,0 +1,46 @@
+﻿name: Pre-Release - Publish Trafera.Templates.Shared NuGet Package
+
+on:
+  workflow_dispatch:
+    inputs:
+      prerelease_identifier:
+        description: "Pre-release identifier (alpha, beta, preview, rc)"
+        required: false
+        type: choice
+        default: "beta"
+        options:
+          - alpha
+          - beta
+          - preview
+          - rc
+      version-increment-type:
+        description: "Version increment type (major, minor, patch, or none)"
+        required: false
+        type: choice
+        default: "none"
+        options:
+          - major
+          - minor
+          - patch
+          - none
+
+jobs:
+  pre-release:
+    name: Pre-Release NuGet Package
+    permissions:
+      contents: write
+      packages: write
+    uses: Now-Micro/actions/.github/workflows/reusable-pre-release.yml@v1
+    with:
+      artifact-retention-days: 1
+      ci-debug-mode: 'true'
+      directory: src/Trafera.Templates.Shared
+      dotnet-version: '10.0.x'
+      nuget-package-dir: nupkgs
+      nuget-names: "Now-Micro, Trafera-LLC"
+      nuget-urls: "https://nuget.pkg.github.com/Now-Micro/index.json,
+        https://nuget.pkg.github.com/trafera-llc/index.json"
+      prerelease-identifier: ${{ github.event.inputs.prerelease_identifier }}
+      version-increment-type: ${{ github.event.inputs.version-increment-type }}
+    secrets:
+      token-github-packages: ${{ secrets.TOKEN_GITHUB_PACKAGES }}

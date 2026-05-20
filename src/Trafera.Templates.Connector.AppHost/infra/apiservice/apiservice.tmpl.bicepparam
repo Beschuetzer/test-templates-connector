@@ -1,0 +1,10 @@
+using './apiservice-containerapp.module.bicep'
+
+param apiservice_containerimage = '{{ .Image }}'
+param apiservice_containerport = '{{ targetPortOrDefault 8080 }}'
+param env_outputs_azure_container_apps_environment_default_domain = '{{ .Env.ENV_AZURE_CONTAINER_APPS_ENVIRONMENT_DEFAULT_DOMAIN }}'
+param env_outputs_azure_container_apps_environment_id = '{{ .Env.ENV_AZURE_CONTAINER_APPS_ENVIRONMENT_ID }}'
+param env_outputs_azure_container_registry_endpoint = '{{ .Env.ENV_AZURE_CONTAINER_REGISTRY_ENDPOINT }}'
+param env_outputs_azure_container_registry_managed_identity_id = '{{ .Env.ENV_AZURE_CONTAINER_REGISTRY_MANAGED_IDENTITY_ID }}'
+param mongo_connection_string_value = '{{ securedParameter "mongo_connection_string" }}'
+param service_bus_connection_string_value = '{{ securedParameter "service_bus_connection_string" }}'

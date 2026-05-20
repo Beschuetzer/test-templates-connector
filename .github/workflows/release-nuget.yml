@@ -1,0 +1,43 @@
+﻿name: Release - Nuget Package
+permissions:
+  contents: read
+on:
+  workflow_dispatch:
+    inputs:
+      artifact-retention-days:
+        description: "Artifact retention period in days"
+        required: false
+        type: string
+        default: ""
+      package:
+        description: "Package name to release"
+        required: true
+        type: choice
+        default: "Trafera.Templates.Shared"
+        options:
+          - Trafera.Templates.Shared
+      version:
+        description: "Version to package"
+        required: true
+        type: string
+        default: ""
+jobs:
+  nuget-publish:
+    name: NuGet Publish
+    permissions:
+      contents: write
+      packages: write
+    uses: Now-Micro/actions/.github/workflows/nuget-publish.yml@v1
+    with:
+      artifact-retention-days: ${{ inputs['artifact-retention-days'] || '1' }}
+      ci-debug-mode: 'true'
+      package: ${{ inputs.package }}
+      package-directory: 'nupkgs'
+      nuget-urls: 'https://nuget.pkg.github.com/Now-Micro/index.json'
+      ref-name: ${{ github.ref_name }}
+      release-dotnet-version: '10.0.x'
+      release-workflow-debug-mode: 'true'
+      tests-directory: 'tests'
+      version: ${{ inputs.version}}
+    secrets:
+      token-github-packages: ${{ secrets.TOKEN_GITHUB_PACKAGES }}

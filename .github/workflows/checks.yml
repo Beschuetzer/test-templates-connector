@@ -1,0 +1,35 @@
+name: Checks for PRs into main
+
+permissions:
+  actions: read
+  contents: read
+  packages: read
+
+on:
+  pull_request:
+    branches: [ main ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    uses: Now-Micro/actions/.github/workflows/reusable-checks.yml@v1
+    with:
+      ci-debug-mode: ${{ vars.CHECKS_DEBUG_MODE }}
+      directory: "src/"
+      dotnet-version: ${{ vars.CHECKS_DOTNET_SDK_VERSION }}
+      enable-coding-standards: ${{ vars.CHECKS_ENABLE_CODING_STANDARDS }}
+      enable-linting: ${{ vars.CHECKS_ENABLE_LINTING }}
+      enable-testing: ${{ vars.CHECKS_ENABLE_TESTING }}
+      head-ref: ${{ github.event.pull_request.head.sha }}
+      nuget-names: "Now-Micro, Trafera-LLC"
+      nuget-urls: "https://nuget.pkg.github.com/Now-Micro/index.json,
+        https://nuget.pkg.github.com/trafera-llc/index.json"
+      prefer-solution: "true"
+      roslyn-version: ${{ vars.CHECKS_ROSLYN_ANALYZER_VERSION }}
+      test-args: ${{ vars.CHECKS_TEST_ARGS }}
+      workflow-name: checks.yml
+    secrets:
+      token-github-packages: ${{ secrets.TOKEN_GITHUB_PACKAGES }}
