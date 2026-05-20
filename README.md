@@ -1,4 +1,4 @@
-# Templates Connector
+﻿# Testing Connector
 
 If you are starting here, read [scripts/README.md](scripts/README.md) first. It explains the repository initialization flow and should be the first step before doing anything else since it will rename all of the files in this repo.
 
@@ -8,30 +8,30 @@ This repository is the template for the Trafera connector stack: a .NET Aspire-b
 
 The template is organized around a small set of consistent building blocks:
 
-- `Trafera.Templates.Connector.AppHost` orchestrates the local and cloud-ready application graph.
-- `Trafera.Templates.Connector.ApiService` contains the service composition root, ingestion pipeline, GraphQL API, and command handlers.
-- `Trafera.Templates.Connector.ServiceDefaults` holds shared Aspire defaults.
-- `Trafera.Templates.Shared` contains the shared contracts used by the connector.
+- `Trafera.Testing.Connector.AppHost` orchestrates the local and cloud-ready application graph.
+- `Trafera.Testing.Connector.ApiService` contains the service composition root, ingestion pipeline, GraphQL API, and command handlers.
+- `Trafera.Testing.Connector.ServiceDefaults` holds shared Aspire defaults.
+- `Trafera.Testing.Shared` contains the shared contracts used by the connector.
 - `tests/` contains the test project(s) for the API service.
 
 ## Repository Structure
 
 ```text
 src/
-├── Trafera.Templates.Connector.AppHost/      # Aspire orchestration host
+├── Trafera.Testing.Connector.AppHost/      # Aspire orchestration host
 │   ├── AppHost.cs                            # Application graph and environment wiring
-│   └── infra/                                # Azure deployment templates generated from Aspire
-├── Trafera.Templates.Connector.ApiService/   # Main connector service
+│   └── infra/                                # Azure deployment testing generated from Aspire
+├── Trafera.Testing.Connector.ApiService/   # Main connector service
 │   ├── Program.cs                            # Composition root
 │   ├── Commands/                             # MassTransit consumers
 │   ├── Dashboard/                            # Razor dashboard pages
 │   ├── Infrastructure/                      # Repositories, models, helpers
 │   ├── Ingestion/                            # Entity-specific ingestion logic
 │   └── Query/                                # GraphQL schema, resolvers, DataLoaders
-├── Trafera.Templates.Connector.ServiceDefaults/ # Aspire service defaults
-└── Trafera.Templates.Shared/                 # Shared models, commands, and events
+├── Trafera.Testing.Connector.ServiceDefaults/ # Aspire service defaults
+└── Trafera.Testing.Shared/                 # Shared models, commands, and events
 tests/
-└── Trafera.Templates.Connector.ApiService.Tests/
+└── Trafera.Testing.Connector.ApiService.Tests/
 ```
 
 ## First-Time Setup
@@ -49,11 +49,11 @@ tests/
 ## Build and Run
 
 ```powershell
-dotnet build src/Trafera.Templates.Connector.sln
+dotnet build src/Trafera.Testing.Connector.sln
 ```
 
 ```powershell
-dotnet run --project src/Trafera.Templates.Connector.AppHost/Trafera.Templates.Connector.AppHost.csproj
+dotnet run --project src/Trafera.Testing.Connector.AppHost/Trafera.Testing.Connector.AppHost.csproj
 ```
 
 The Aspire dashboard opens automatically when the AppHost is running.

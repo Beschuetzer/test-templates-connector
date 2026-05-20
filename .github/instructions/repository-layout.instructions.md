@@ -1,4 +1,4 @@
----
+﻿---
 description: 'Repository layout and structure guidelines for various repository types'
 applyTo: '**/*'
 ---
@@ -220,7 +220,7 @@ output/
 - ❌ Don't store source files in output directory
 
 #### `/Examples/` - Reference Implementations
-**Purpose**: Sample code, templates, and usage patterns  
+**Purpose**: Sample code, testing, and usage patterns  
 **Structure**: Organized by example type or technology  
 **Guidelines**:
 - Provide complete, working examples
@@ -347,7 +347,7 @@ Projects/
 **Contents**:
 - `workflows/` - GitHub Actions CI/CD pipelines
 - `instructions/` - Copilot and agent instructions
-- `ISSUE_TEMPLATE/` - Issue templates
+- `ISSUE_TEMPLATE/` - Issue testing
 - `pull_request_template.md` - PR template
 - `CODEOWNERS` - Code ownership definitions
 
@@ -382,7 +382,7 @@ repo-root/
 │   └── decisions/
 ├── assets/
 │   ├── images/
-│   ├── templates/
+│   ├── testing/
 │   └── styles/
 ├── .github/
 └── README.md
@@ -419,7 +419,7 @@ repo-root/
 │   ├── project-beta/
 │   └── project-gamma/
 ├── shared/
-│   ├── templates/
+│   ├── testing/
 │   ├── standards/
 │   └── resources/
 ├── archive/                  # Completed projects
@@ -438,7 +438,7 @@ repo-root/
 │   ├── troubleshooting/     # Problem resolution
 │   └── glossary/            # Terms and definitions
 ├── resources/
-│   ├── templates/
+│   ├── testing/
 │   ├── checklists/
 │   └── tools/
 ├── .vitepress/              # VitePress configuration (if using)
@@ -481,7 +481,7 @@ repo-root/
 │   │   └── quarterly-reviews/
 │   └── 2025/
 ├── slide-decks/
-│   ├── templates/           # Presentation templates
+│   ├── testing/           # Presentation testing
 │   └── themes/              # Custom themes
 ├── handouts/                # PDF handouts and materials
 ├── demos/                   # Demo code and examples

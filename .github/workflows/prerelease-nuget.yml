@@ -1,4 +1,4 @@
-﻿name: Pre-Release - Publish Trafera.Templates.Shared NuGet Package
+﻿name: Pre-Release - Publish Trafera.Testing.Shared NuGet Package
 
 on:
   workflow_dispatch:
@@ -34,7 +34,7 @@ jobs:
     with:
       artifact-retention-days: 1
       ci-debug-mode: 'true'
-      directory: src/Trafera.Templates.Shared
+      directory: src/Trafera.Testing.Shared
       dotnet-version: '10.0.x'
       nuget-package-dir: nupkgs
       nuget-names: "Now-Micro, Trafera-LLC"

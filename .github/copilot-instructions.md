@@ -1,12 +1,12 @@
-# Copilot Instructions — CSI Connector
+﻿# Copilot Instructions — CSI Connector
 
 ## Scope
 
-The architecture, ingestion, polling, mapper, and repository patterns documented below apply to the **Templates Connector** (`src/Trafera.Templates.Connector.ApiService/` and related projects).
+The architecture, ingestion, polling, mapper, and repository patterns documented below apply to the **Testing Connector** (`src/Trafera.Testing.Connector.ApiService/` and related projects).
 
 ## Repository Overview
 
-This repository contains the **Templates Connector**, a .NET Aspire-orchestrated service that polls Infor CloudSuite Industrial (CSI/SyteLine) IDOs, normalizes the data into MongoDB, and exposes it via GraphQL and MassTransit events.
+This repository contains the **Testing Connector**, a .NET Aspire-orchestrated service that polls Infor CloudSuite Industrial (CSI/SyteLine) IDOs, normalizes the data into MongoDB, and exposes it via GraphQL and MassTransit events.
 
 ### Tech Stack
 
@@ -19,16 +19,16 @@ This repository contains the **Templates Connector**, a .NET Aspire-orchestrated
 
 | Project | Purpose |
 |---|---|
-| `Trafera.Templates.Connector.AppHost` | Aspire orchestration — MongoDB, RabbitMQ, ApiService |
-| `Trafera.Templates.Connector.ApiService` | Main service — ingestion, GraphQL, MassTransit consumers |
-| `Trafera.Templates.Connector.ServiceDefaults` | Aspire service defaults (health, OTEL) |
+| `Trafera.Testing.Connector.AppHost` | Aspire orchestration — MongoDB, RabbitMQ, ApiService |
+| `Trafera.Testing.Connector.ApiService` | Main service — ingestion, GraphQL, MassTransit consumers |
+| `Trafera.Testing.Connector.ServiceDefaults` | Aspire service defaults (health, OTEL) |
 | `Trafera.CSI.Shared` | Shared contracts — Models, Events/V1, Commands/V1 |
 
 ## C# Coding Standards
 
 - Use C# 13 features. Target .NET 10.
 - **Always use braces** `{}` for all control blocks, even single-line bodies.
-- Use **file-scoped namespaces**: `namespace Trafera.Templates.Connector.ApiService.Ingestion.Customers;`
+- Use **file-scoped namespaces**: `namespace Trafera.Testing.Connector.ApiService.Ingestion.Customers;`
 - Use **nullable reference types** (`<Nullable>enable</Nullable>` is on).
 - Prefer `is null` / `is not null` over `== null` / `!= null`.
 - Use `ConfigureAwait(false)` in all library/service `await` calls.
